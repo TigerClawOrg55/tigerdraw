@@ -1,0 +1,41 @@
+// TigerDraw — Prisma schema v6
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  company   String?
+  password  String
+  plan      String   @default("free")
+  stripeCustomerId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  draws     Draw[]
+}
+
+model Draw {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  name            String
+  description     String?
+  entrantCount    Int
+  winnerIndex     Int?
+  drawResult      String?
+  verificationId  String?
+  verificationUrl String?
+  status          String   @default("pending")
+  pixelFired      Boolean  @default(false)
+  stripePaymentId String?
+  amountPaid      Int?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

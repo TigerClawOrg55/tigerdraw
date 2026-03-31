@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TigerDraw — Verifiable Prize Draws UK
 
-## Getting Started
+**Your draws. Your brand. Provably fair.**
 
-First, run the development server:
+TigerDraw is a white-label verifiable RNG service for UK prize draws and competitions. Every draw is cryptographically signed and publicly verifiable — replacing the trustless `Math.random()` most UK brands currently use.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+- **API**: TrustDraw API (`https://api.trustdraw.com/v1/` — Bano's platform)
+- **Frontend**: Next.js 16 (pages router)
+- **Database**: PostgreSQL via Docker
+- **Auth**: NextAuth v4 (credentials)
+- **Payments**: Stripe
+- **Pixel**: Meta Conversions API + Facebook Pixel
+
+## Value Proposition
+- ✅ Cryptographically verifiable draws (blockchain-anchored)
+- ✅ Branded to your company
+- ✅ Meta pixel integration for retargeting
+- ✅ Audience building for brand expansion
+- ✅ Competitor to TrustDraw (differentiation: price, speed, audience network)
+
+## Tech Stack
+- Next.js 16 + Prisma 6 + NextAuth 4
+- Docker Postgres
+- Stripe
+- Meta Conversions API
+- TrustDraw API (上游供应商)
+
+## Project Structure
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+tigerdraw/
+  src/
+    app/               # Next.js pages
+    components/        # UI components
+    lib/               # Utilities, API client
+    pages/api/         # API routes
+  prisma/
+    schema.prisma
+  docs/
+    STRATEGY.md        # 30/60/90 day plan
+    BRAND.md           # Brand positioning
+    GROWTH.md          # Growth playbook
+```
